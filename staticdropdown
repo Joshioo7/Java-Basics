@@ -1,0 +1,67 @@
+
+package com.joshi;
+// Defines the package where this Java class belongs.
+
+import org.openqa.selenium.By;
+// Imports By class to locate webpage elements using ID, XPath, CSS, etc.
+
+import org.openqa.selenium.WebDriver;
+// Imports WebDriver interface to control the browser.
+
+import org.openqa.selenium.WebElement;
+// Imports WebElement interface to represent individual webpage elements.
+
+import org.openqa.selenium.chrome.ChromeDriver;
+// Imports ChromeDriver class to launch and control Google Chrome.
+
+import org.openqa.selenium.support.ui.Select;
+// Imports Select class to handle static HTML dropdowns.
+
+
+public class StaticDropDown {
+// Creates a Java class named StaticDropDown.
+
+    public static void main(String[] args) {
+// Main method: Java starts executing the program from here.
+
+        System.setProperty("webdriver.chrome.driver", "C://chromedriver.exe");
+// Sets the location of the ChromeDriver executable.
+// Selenium uses it to communicate with Chrome.
+// Usually unnecessary with Selenium 4.34 because Selenium Manager handles it.
+
+        WebDriver driver = new ChromeDriver();
+// WebDriver = interface/data type.
+// driver = reference variable.
+// new ChromeDriver() = creates a ChromeDriver object.
+// This launches Google Chrome and stores its reference in driver.
+
+        driver.get("https://rahulshettyacademy.com/dropdownsPractise/");
+// Opens the specified website in Chrome.
+// driver refers to the browser session we created above.
+
+        // Dropdown with select tag - static
+// Comment explaining that we are handling a static HTML dropdown.
+
+        WebElement staticDropdown = driver.findElement(By.id("ctl00_mainContent_DropDownListCurrency"));
+// WebElement = data type/interface for webpage elements.
+// staticDropdown = reference variable.
+// driver.findElement() = searches for an element on the webpage.
+// By.id() = locates the element using its HTML ID.
+// The returned WebElement reference is stored in staticDropdown.
+
+        Select dropdown = new Select(staticDropdown);
+// Select = Selenium class for handling static dropdowns.
+// dropdown = reference variable.
+// new Select() = creates a new Select object.
+// staticDropdown = passed as an argument to the constructor.
+// The Select object now knows which dropdown element to operate on.
+
+        dropdown.selectByIndex(3);
+// dropdown = refers to the Select object created above.
+// selectByIndex() = method provided by the Select class.
+// 3 = index of the option we want to select.
+// Indexing starts at 0, so index 3 selects the fourth option.
+
+    }
+}
+// Closing braces mark the end of the main method and the class.
